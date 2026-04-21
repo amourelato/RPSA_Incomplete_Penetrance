@@ -95,10 +95,9 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/amourelato/RPSA_Incomplete_Penetrance.git
-cd [your-repo-name]
 ```
 
-Once cloned, all scripts (except those requiring private data — see notes below) can be run directly and will place their outputs in the appropriate subdirectory of `results/`.
+Once the repository is cloned, and the required packages are installed, all scripts (except those requiring private data — see notes below) can be run directly and will place their outputs in the appropriate subdirectory of `results/`.
 
 ## Scripts
 
