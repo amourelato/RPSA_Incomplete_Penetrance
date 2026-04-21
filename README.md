@@ -58,10 +58,12 @@ The following packages are required. Depending on the script, different conda en
 
 | Package | Version |
 |---|---|
-| numpy | 1.26.0 |
-| pandas | 2.1.1 |
-| scipy | 1.11.3 |
-| matplotlib | 3.8.4 |
+| numpy | 2.4.0 |
+| pandas | 2.3.3 |
+| scipy | 1.17.0 |
+| matplotlib | 3.10.8 |
+| seaborn | 0.13.1 |
+| logomaker | 0.8.6 |
 | alphagenome | 0.5.1 |
 
 ### R
