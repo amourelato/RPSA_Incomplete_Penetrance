@@ -54,8 +54,8 @@ This repository contains code for the analyses performed for the study "A mechan
     └── Sibship_Analysis/          # Sibship likelihood analyses
 ```
 
-> **Note on private data:** Some scripts require access to private genotype data from the GTEx consortium and/or genotype data generated in this study that cannot be shared publicly. These scripts are clearly marked below. Their outputs are already present in the `results/` directory so that all downstream analyses and figures can still be reproduced. To obtain private genotype data generated in this study, please contact the corresponding authors (amourelato@rockefeller.edu; casanova@rockefeller.edu; bebo283@rockefeller.edu). To obtain private genotype data from the GTEx consortium, please submit a request through dbGaP (https://www.gtexportal.org/home/protectedDataAccess). The protected data used for the analyses described in this manuscript were obtained from dbGaP under accession number
-phs000424v.8.p2 on 04/23/2024.
+> **Note on private data:** Some scripts require access to private genotype data from the GTEx consortium and/or genotype data generated in this study that cannot be shared publicly. These scripts are clearly marked below. Their outputs are already present in the `results/` directory so that all downstream analyses and figures can still be reproduced. To obtain private genotype data generated in this study, please contact the corresponding authors (ham4006@med.cornell.edu; Jean-Laurent.Casanova@UTSouthwestern.edu; Bertrand.Boisson@UTSouthwestern.edu). To obtain private genotype data from the GTEx consortium, please submit a request through dbGaP (https://www.gtexportal.org/home/protectedDataAccess). The protected data used for the analyses described in this manuscript were obtained from dbGaP under accession number
+phs000424v8.p2 on 04/23/2024.
 
 ## Requirements
 
