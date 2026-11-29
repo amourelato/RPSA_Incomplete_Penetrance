@@ -1,0 +1,27 @@
+Input file: /Users/aris/Desktop/RPSA_Incomplete_Penetrance_Revised/data/Individual_Blocks_Group_Phenotype/ICA_Cohort_regression_analysis.tsv
+Observed adjusted slope delta_hat (OLS, Y ~ U + G): 0.2951
+  (change in P(normal spleen) per one-step increase in expression group, adjusted for variant type)
+
+Null logistic mixed model  logit(p) = alpha + gamma*U + b_s:
+  alpha_hat   = -1.0200
+  gamma_hat   = 1.4682
+  sigma_b_hat = 0.7315   (between-block variance = 0.5351)
+  log-likelihood = -42.2507
+
+Simulating 100,000 datasets under H0 (seed 2026) ...
+  null delta_hat: mean = 0.0000, 95th pct = 0.0912, 99th pct = 0.1274, max = 0.2323
+
+RESULT
+  0 of 100,000 null simulations had delta_hat >= observed (0.2951)
+  one-sided p_hat = (1 + 0) / (100,000 + 1) = 1e-05
+
+Sensitivity analysis: p-value with sigma_b held fixed (100,000 simulations per value)
+ sigma_b    alpha    gamma  # >= obs        p_hat
+   0.000   -0.875    1.232         0        1e-05
+   0.250   -0.894    1.263         0        1e-05
+   0.500   -0.947    1.350         0        1e-05
+   1.000   -1.124    1.637         0        1e-05
+   1.500   -1.352    2.003         0        1e-05
+   2.000   -1.604    2.406         0        1e-05
+   3.000   -2.149    3.270         0        1e-05
+
