@@ -7,14 +7,17 @@ This repository contains code for the analyses performed for the study "A mechan
 ```
 .
 ├── data/
+│   ├── 5UTR_Luc_Assay_Counts/               # Raw Renilla and Firefly luciferase signals for the 5'UTR assay
 │   ├── BMPR2_IBD_Plotting_Aux_Files/        # Auxiliary files for PAH-BMPR2 IBD plotting
 │   ├── BMPR2_IBIS_Outputs/                  # IBIS IBD detection outputs for PAH-BMPR2 cohort
 │   ├── Genetic_Maps/                        # Genetic maps for chr2 and chr3
 │   ├── GTEx_RPSA_eQTL/
+│   │   ├── GTEx.donors.tsv                    # Private — not uploaded (request via dbGaP)
 │   │   ├── GTEx_Analysis_v8_eQTL_covariates/  # GTEx eQTL covariates
+│   │   ├── GTEx_Analysis_v8_eQTL_expression_matrices/  # Not uploaded — file too large
 │   │   ├── GTEx_PLINK_files_for_RPSA/         # Private — not uploaded (request via dbGaP)
 │   │   └── RPSA_Expression/                   # RPSA expression data
-│   ├── Individual_Blocks_Group_Phenotype/   # Phenotype and block files for bootstrap analyses
+│   ├── Individual_Blocks_Group_Phenotype/   # Phenotype, block and group files for bootstrap and regression analyses
 │   ├── PARM_Model_Inputs/                   # Pre-trained PARM models
 │   ├── RPSA_IBD_Plotting_Aux_Files/         # Auxiliary files for ICA-RPSA IBD plotting
 │   ├── RPSA_IBIS_HapIBD_Outputs/            # IBIS and HapIBD outputs for ICA-RPSA cohort
@@ -26,26 +29,32 @@ This repository contains code for the analyses performed for the study "A mechan
 │       ├── GnomAD_v3_chr3_MAF/                # Not uploaded — file too large
 │       └── unphased_Chr3_VCF/                 # Private — not uploaded
 ├── results/
+│   ├── 5UTR_Luc_Assay_Results/                     # Luciferase assay bar plot
 │   ├── AlphaGenome_ISM_Output/                     # AlphaGenome ISM results for RPSA promoter
 │   ├── Block_Bootstrap_Outputs/                    # Block bootstrap chi-squared and odds ratio CIs
 │   ├── BMPR2_IBIS_Plotting_Output/                 # IBD plots for PAH-BMPR2 cohort
 │   ├── colocBoost_Outputs/                         # Multi-tissue eQTL colocalization results
+│   ├── Family_Aware_Regression_Outputs/            # Family-aware test of expression group vs. spleen phenotype
 │   ├── Genetic_Maps_IBIS/                          # Genetic maps with recombination rates added
 │   ├── PARM_ISM_Output/                            # PARM ISM results and plots for RPSA promoter
+│   ├── RPSA_Expression_Regression/                 # RPSA expression by haplotype group in GTEx tissues
 │   ├── RPSA_IBIS_HapIBD_Plotting_Together_Output/  # IBD plots for ICA-RPSA cohort
 │   ├── RPSA_WT_Grouping_Outputs/                   # WT allele groupings for ICA-RPSA cohort
 │   └── Sibling_IBS_Outputs/                        # Sibling IBS region results
 └── scripts/
+    ├── 5UTR_Luciferase_Assay/     # 5'UTR luciferase assay analysis and plot
     ├── Block_Bootstrap/           # Bootstrap resampling analyses
+    ├── Family_Aware_Regression/   # Family-aware test of expression group vs. spleen phenotype
     ├── Grouping_WT_RPSA/          # Groups ICA-RPSA cohort individuals by WT allele sequence
     ├── IBD_Work/                  # Identity by descent analyses
     ├── ICA_AX_AS_IBS_Analysis/    # IBS analyses (requires private data to generate results)
     ├── RPSA_eQTL_colocBoost/      # eQTL colocalization analysis (requires private data to generate results)
+    ├── RPSA_Expression_Regression/  # RPSA expression by haplotype group in GTEx tissues (requires private data to generate results)
     ├── RPSA_promoter_ISM/         # In-silico mutagenesis analyses
     └── Sibship_Analysis/          # Sibship likelihood analyses
 ```
 
-> **Note on private data:** Some scripts require access to private genotype data from the GTEx consortium and/or genotype data generated in this study in that cannot be shared publicly. These scripts are clearly marked below. Their outputs are already present in the `results/` directory so that all downstream analyses and figures can still be reproduced. To obtain private genotype data generated in this study, please contact the corresponding authors (amourelato@rockefeller.edu; casanova@rockefeller.edu; bebo283@rockefeller.edu). To obtain private genotype data from the GTEx consortium, please submit a request through dbGaP (https://www.gtexportal.org/home/protectedDataAccess). The protected data used for the analyses described in this manuscript were obtained from dbGaP under accession number
+> **Note on private data:** Some scripts require access to private genotype data from the GTEx consortium and/or genotype data generated in this study that cannot be shared publicly. These scripts are clearly marked below. Their outputs are already present in the `results/` directory so that all downstream analyses and figures can still be reproduced. To obtain private genotype data generated in this study, please contact the corresponding authors (amourelato@rockefeller.edu; casanova@rockefeller.edu; bebo283@rockefeller.edu). To obtain private genotype data from the GTEx consortium, please submit a request through dbGaP (https://www.gtexportal.org/home/protectedDataAccess). The protected data used for the analyses described in this manuscript were obtained from dbGaP under accession number
 phs000424v.8.p2 on 04/23/2024.
 
 ## Requirements
@@ -58,12 +67,10 @@ The following packages are required. Depending on the script, different conda en
 
 | Package | Version |
 |---|---|
-| numpy | 2.4.0 |
-| pandas | 2.3.3 |
-| scipy | 1.17.0 |
-| matplotlib | 3.10.8 |
-| seaborn | 0.13.1 |
-| logomaker | 0.8.6 |
+| numpy | 1.26.0 |
+| pandas | 2.1.1 |
+| scipy | 1.11.3 |
+| matplotlib | 3.8.4 |
 | alphagenome | 0.5.1 |
 
 ### R
@@ -79,6 +86,7 @@ R version: **4.3.3**
 | scales | 1.3.0 |
 | stringr | 1.5.1 |
 | ggplot2 | 3.5.2 |
+| ggpubr | 0.6.9 |
 | here | 1.0.1 |
 
 ### Special conda environment: `parm_env`
@@ -95,9 +103,12 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/amourelato/RPSA_Incomplete_Penetrance.git
+cd [your-repo-name]
 ```
 
-Once the repository is cloned, and the required packages are installed, all scripts (except those requiring private data — see notes below) can be run directly and will place their outputs in the appropriate subdirectory of `results/`.
+Once cloned, all scripts (except those requiring private data — see notes below) can be run directly and will place their outputs in the appropriate subdirectory of `results/`.
+
+The Python scripts in `Family_Aware_Regression/` and `RPSA_Expression_Regression/` and the R script in `5UTR_Luciferase_Assay/` take no command-line arguments. They locate their inputs and outputs relative to the repository root (using `pathlib` in Python and `here` in R), so the folder layout shown above must be kept. The R script must be run from inside the repository so that `here()` can find the repository root.
 
 ## Scripts
 
@@ -172,6 +183,44 @@ Run from the `scripts/RPSA_promoter_ISM/` directory:
 python RPSA_Promoter_AG_ISM_muti_tissue.py
 bash Run_PARM_ISM_RPSA_Promoter.sh
 python PARM_RPSA_Promoter_ISM_Plotting.py
+```
+
+---
+
+### Family_Aware_Regression
+
+- **`Family_Aware_Regression.py`** — Tests the association between predicted WT RPSA expression group and spleen phenotype while accounting for correlation among siblings.
+
+Run from the `scripts/Family_Aware_Regression/` directory:
+
+```bash
+python Family_Aware_Regression.py
+```
+
+---
+
+### RPSA_Expression_Regression
+
+> **Requires private data** This script depends on `GTEx.donors.tsv` (the haplotype group of each GTEx donor, which is private and not provided as it is derived from access-controlled genotype data) and on the GTEx normalized expression matrices, which are too large to host on GitHub (download: https://storage.googleapis.com/adult-gtex/bulk-qtl/v8/single-tissue-cis-qtl/GTEx_Analysis_v8_eQTL_expression_matrices.tar). Its outputs are already saved in `results/RPSA_Expression_Regression/`.
+
+- **`RPSA_Expression_Regression.py`** — Compares RPSA expression across GTEx tissues by haplotype group and tests the predicted ordering G0 < G1 < G2 < G3.
+
+Run from the `scripts/RPSA_Expression_Regression/` directory:
+
+```bash
+python RPSA_Expression_Regression.py
+```
+
+---
+
+### 5UTR_Luciferase_Assay
+
+- **`5UTR_Luciferase_Assay_Analysis.R`** — Analyzes the 5'UTR luciferase reporter assay (Renilla/Firefly ratios, pairwise comparisons between constructs) and plots the results as a bar plot.
+
+Run from the `scripts/5UTR_Luciferase_Assay/` directory:
+
+```bash
+Rscript 5UTR_Luciferase_Assay_Analysis.R
 ```
 
 ---
